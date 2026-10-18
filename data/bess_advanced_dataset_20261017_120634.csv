@@ -1,0 +1,1 @@
+Timestamp,EBC_Status,Voltage_V,Current_A,Power_W,Cell1_Temp_C,Cell2_Temp_C,Delta_T1_Ambient,Delta_T2_Ambient,Delta_T1_T2_Intercell,Cumulative_Ah,Calculated_SoC

@@ -1,0 +1,1 @@
+Timestamp,Status_Byte,Voltage_V,Current_A,Power_W,Capacity_mAh,Cell1_Temp_C,Cell2_Temp_C,Delta_T1_Ambient,Delta_T2_Ambient,Delta_T1_T2,Cumulative_Ah,SoC_Pct,Raw_Hex
