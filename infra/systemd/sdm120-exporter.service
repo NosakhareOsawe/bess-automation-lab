@@ -1,0 +1,13 @@
+[Unit]
+Description=SDM120 Modbus Prometheus Exporter
+After=network.target
+
+[Service]
+User=megaschick
+WorkingDirectory=/home/megaschick
+ExecStart=/home/megaschick/venv/bin/python /home/megaschick/sdm120_exporter.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

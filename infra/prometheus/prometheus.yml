@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "sdm120_power_meter"
+    static_configs:
+      - targets: ["192.168.1.11:9101"]
+        labels:
+          node: "raspberrypi5"
+          meter: "eastron-sdm120m"
