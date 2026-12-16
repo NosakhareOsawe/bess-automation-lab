@@ -13,3 +13,7 @@ scrape_configs:
         labels:
           node: "raspberrypi5"
           meter: "eastron-sdm120m"
+
+  - job_name: 'linux_nodes'
+    static_configs:
+      - targets: ['192.168.1.11:9100', '192.168.1.101:9100']
