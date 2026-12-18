@@ -12,7 +12,8 @@ experiments.
 
 ## Enclosure Photo
 
-![Power enclosure — front view](images/power-enclosure-photo.jpg)
+![Power enclosure — front view](docs/Power-Distribution-Photo.jpeg
+)
 
 *CAMWAY IP67 enclosure (300×200×160mm, ABS/transparent lid): Moxa EDS-G509-T (left), terminal blocks, Mean Well MDR-60-24, SDM120 meter, ABB S201-B6 MCB (right)*
 
