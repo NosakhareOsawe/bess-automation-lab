@@ -10,11 +10,13 @@ The goal is to use real industrial hardware and spare components to learn how to
   - [Bill of Materials](./BOM.md)
   - [Network Topology](./TOPOLOGY.md)
   - [Methodologies Log](./METHODOLOGIES.md)
-  - [Hardware Design Pivot Note](./PIVOT_ESP32.md)
   - [Power Distribution Documentation](./docs/power-distribution.md)
   - [Power Enclosure Schematic (PDF)](./docs/power-enclosure-schematic.pdf)
-  - [Power Enclosure Wiring Diagram](./docs/Power-enclosure-wiring.drawio)
+  - [Power Enclosure Wiring Diagram](./docs/power-enclosure-wiring.drawio)
   - [Power Enclosure Photo](./docs/Power-Distribution-Photo.jpeg)
+  - [Lab Desk Front View](./docs/Lab_desk_front_view.jpeg)
+  - [Lab Desk Aerial View](./docs/Lab_desk_aerial_view.png)
+  - [Grafana Dashboard Screenshot](./docs/Grafana_Dashboard.png)
   - [Out-of-Band Management (Intel AMT & KVM)](./docs/intel-amt-kvm.md)
 - **src/** - Python scripts, Modbus exporters, and firmware
 - **infra/** - Systemd unit files, Prometheus scrape configs, and Grafana dashboard JSON
@@ -57,6 +59,19 @@ The goal is to use real industrial hardware and spare components to learn how to
 | OOB Management | Minisforum MS-01 (Intel AMT / vPro) | `192.168.1.105` |
 
 > **Hardware Reuse Note:** The Robustel R3000-3P is a legacy industrial 3G cellular router. Because consumer 3G SIMs are no longer available in Sweden following the 3G network sunset, the router is repurposed as a wired Ethernet WAN gateway—receiving internet upstream from the home router via the Jensen isolation subnet (`192.168.38.0/24`) so the industrial hardware remains useful in the lab.
+
+---
+
+## Lab Overview & Live Telemetry
+
+### Front View
+![Lab Desk Front View](./docs/Lab_desk_front_view.jpeg)
+
+### Aerial View
+![Lab Desk Aerial View](./docs/Lab_desk_aerial_view.png)
+
+### Grafana Telemetry Dashboards
+![Grafana Dashboards — Lab Active Power and Node Exporter Full](./docs/Grafana_Dashboard.png)
 
 ---
 
