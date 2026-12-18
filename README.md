@@ -15,6 +15,7 @@ The goal is to use real industrial hardware and spare components to learn how to
   - [Power Enclosure Schematic (PDF)](./docs/power-enclosure-schematic.pdf)
   - [Power Enclosure Wiring Diagram](./docs/Power-enclosure-wiring.drawio)
   - [Power Enclosure Photo](./docs/Power-Distribution-Photo.jpeg)
+  - [Out-of-Band Management (Intel AMT & KVM)](./docs/intel-amt-kvm.md)
 - **src/** - Python scripts, Modbus exporters, and firmware
 - **infra/** - Systemd unit files, Prometheus scrape configs, and Grafana dashboard JSON
 - **data/** - CSV logs from charging and grid tests
@@ -35,11 +36,10 @@ The goal is to use real industrial hardware and spare components to learn how to
 
 ### Equipment
 
-- Waveshare Industrial ESP32-S3-RS485-CAN (optocoupler isolated)
 - ZKETECH EBC-A20 battery cycler
-- Robustel R3000-3P router, LAN: `192.168.1.1`
+- Robustel R3000-3P industrial router, LAN: `192.168.1.1` (legacy 3G unit repurposed as a wired WAN gateway)
 - Raspberry Pi 5 at `192.168.1.11` (static via `nmcli`, hosts USB-to-RS485 adapter for SDM120M)
-- Minisforum MS-01 server running Proxmox VE at `192.168.1.100`
+- Minisforum MS-01 server running Proxmox VE at `192.168.1.100` (Intel AMT OOB at `192.168.1.105`)
 - `ubuntu-lab-01` VM at `192.168.1.101` (Prometheus + Grafana)
 - MacBook Pro (management workstation)
 
@@ -54,22 +54,25 @@ The goal is to use real industrial hardware and spare components to learn how to
 | Edge Exporter | Raspberry Pi 5 (SDM120M) | `192.168.1.11` |
 | Hypervisor | Minisforum MS-01 (Proxmox) | `192.168.1.100` |
 | Telemetry VM | `ubuntu-lab-01` (Prometheus/Grafana) | `192.168.1.101` |
+| OOB Management | Minisforum MS-01 (Intel AMT / vPro) | `192.168.1.105` |
+
+> **Hardware Reuse Note:** The Robustel R3000-3P is a legacy industrial 3G cellular router. Because consumer 3G SIMs are no longer available in Sweden following the 3G network sunset, the router is repurposed as a wired Ethernet WAN gateway—receiving internet upstream from the home router via the Jensen isolation subnet (`192.168.38.0/24`) so the industrial hardware remains useful in the lab.
 
 ---
 
 ## Progress
 
 - [x] Power enclosure wired, photographed, and fully documented with IEC schematic
-- [x] Resolved ground loop issue by switching to optocoupler-isolated ESP32-S3 module
+- [x] Segmented home and lab networks by switching the Jensen Scadanevia AL-593000 from bridge mode to routed mode on its own subnet (`192.168.38.0/24`)
 - [x] Python data logging script for EBC-A20 via pyserial, clean CSV output
 - [x] Live voltage plotting with matplotlib
 - [x] Static IP configuration on `ubuntu-lab-01` (`192.168.1.101`) and Raspberry Pi 5 (`192.168.1.11`)
 - [x] Poll SDM120M via Raspberry Pi 5 USB-to-RS485, reading live V, A, W, PF, and kWh over Modbus RTU
 - [x] Prometheus exporter (`systemd` daemon on `:9101`) and Grafana dashboard (`:3000`) for live power telemetry
+- [x] Configured Intel AMT (vPro) out-of-band management and MeshCentral remote KVM on MS-01 (`192.168.1.105:16993`)
 
 ## Next Steps
 
 - [ ] MS-01 power profiling under Proxmox VM workloads
 - [ ] Add `node_exporter` for host CPU, RAM, and temperature telemetry
-- [ ] Configure Intel AMT (vPro) out-of-band recovery on the MS-01
 - [ ] Configure VLANs, LLDP, and SNMP on the Moxa EDS-G509-T switch
